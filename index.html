@@ -2,169 +2,196 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Horneando Ando · Cocina limeña a puerta cerrada en Barranco</title>
-<meta name="description" content="Restaurante a puerta cerrada en Barranco, Lima. Reservas por WhatsApp, tocas el timbre y te abrimos la casa.">
-<meta name="theme-color" content="#6b1d22">
-<meta property="og:title" content="Horneando Ando · Barranco">
-<meta property="og:description" content="Cocina limeña a puerta cerrada. Reserva, toca el timbre y pasa.">
-<meta property="og:image" content="assets/fachada.webp">
+<meta name="description" content="Restaurante a puerta cerrada en Barranco, Lima. Reserva por WhatsApp, toca el timbre del portón rojo y te reciben los dueños. 5,0 en Google.">
+<meta name="theme-color" content="#140c0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Horneando Ando · Cocina limeña a puerta cerrada">
+<meta property="og:description" content="Reserva, toca el timbre del portón rojo y pasa. Av. San Martín 110A, Barranco.">
+<meta property="og:image" content="https://creative-programming-partners.github.io/horneando-ando-demo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/fachada-900.webp" imagesrcset="assets/fachada-900.webp 900w, assets/fachada-1600.webp 1600w" imagesizes="(min-width: 900px) 60vw, 100vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#reserva">Ir a reservar</a>
+<a class="skip" href="#reserva">Saltar a reservar</a>
 
-<header class="hero" id="inicio">
-  <div class="hero__copy">
-    <h1 class="hero__title">Horneando<br>Ando</h1>
-    <p class="hero__lead">Cocina limeña a puerta cerrada. Reservas, tocas el timbre y te abrimos la casa.</p>
-
-    <button class="bell" id="bell" type="button" aria-controls="doorway" aria-expanded="false">
-      <span class="bell__plate" aria-hidden="true">
-        <span class="bell__screw"></span>
-        <span class="bell__push"><span class="bell__ring"></span></span>
-        <span class="bell__screw"></span>
-      </span>
-      <span class="bell__text">
-        <strong class="bell__label">Toca el timbre</strong>
-        <span class="bell__hint">y pasa adelante</span>
-      </span>
-    </button>
-
-    <p class="hero__rating">
-      <span class="stars" aria-hidden="true">
-        <svg viewBox="0 0 100 20"><use href="#star" width="20" height="20"/><use href="#star" x="20" width="20" height="20"/><use href="#star" x="40" width="20" height="20"/><use href="#star" x="60" width="20" height="20"/><use href="#star" x="80" width="20" height="20"/></svg>
-      </span>
-      <span><strong>5,0</strong> en Google · 357 reseñas</span>
-    </p>
-  </div>
-
-  <div class="hero__door">
-    <div class="frame">
-      <div class="transom" aria-hidden="true"><span>110A</span></div>
-      <div class="doorset" id="doorset">
-        <div class="doorway" id="doorway" aria-live="polite">
-          <img src="assets/chef.webp" alt="El chef de Horneando Ando cocinando en la barra" width="900" height="1600" fetchpriority="high">
-          <div class="doorway__light" aria-hidden="true"></div>
-          <div class="doorway__msg">
-            <p class="doorway__hello">Pasa, estás en tu casa.</p>
-            <a class="btn btn--brass" href="#reserva" tabindex="-1">Reservar mesa</a>
-          </div>
-        </div>
-        <div class="leaf leaf--l" aria-hidden="true"><span class="leaf__panel"></span><span class="leaf__panel"></span><span class="leaf__knob"></span></div>
-        <div class="leaf leaf--r" aria-hidden="true"><span class="leaf__panel"></span><span class="leaf__panel"></span><span class="leaf__knob"></span></div>
-      </div>
-      <div class="step" aria-hidden="true"></div>
-    </div>
-  </div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#inicio" aria-label="Horneando Ando, volver al inicio">Horneando Ando</a>
+  <a class="btn btn--sm btn--mostaza nav__cta" href="#reserva">Reservar</a>
 </header>
 
-<main>
-  <section class="ritual" aria-labelledby="ritual-title">
-    <div class="ritual__photo reveal-img">
-      <img src="assets/fachada.webp" alt="Fachada de Horneando Ando: mural de cocina pintado y portón rojo" width="1400" height="1050" loading="lazy">
+<main id="main">
+  <!-- 1 · La puerta -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__panel">
+      <div class="hero__copy" id="heroCopy">
+        <h1 class="hero__title" id="hero-title">Horneando<br>Ando</h1>
+        <p class="hero__lead">Cocina limeña a puerta cerrada en Barranco. Reservas, tocas el timbre del portón rojo y te abren los dueños.</p>
+        <div class="hero__actions">
+          <a class="btn btn--mostaza js-wa" href="#reserva" data-msg="Hola, Horneando Ando. Quisiera reservar una mesa.">Reservar por WhatsApp</a>
+          <a class="btn btn--ghost js-maps" href="#reserva">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="hero__inside" id="heroInside" aria-hidden="true">
+        <p class="hero__inside-title">Pasa, estás en tu casa.</p>
+        <p class="hero__inside-text">Detrás del portón te espera la cocina de la casa, y quienes cocinan son los mismos que te abren.</p>
+      </div>
     </div>
-    <div class="ritual__copy">
-      <h2 id="ritual-title" class="h2">No es un restaurante de paso.<br>Es una casa que abre con reserva.</h2>
-      <ol class="steps">
-        <li><span class="steps__n">1</span><p><strong>Escríbenos.</strong> Nos dices qué día vienes y cuántos son, y te guardamos la mesa.</p></li>
-        <li><span class="steps__n">2</span><p><strong>Busca el portón rojo con el mural.</strong> Av. San Martín 110A, Barranco. Ahí está el timbre.</p></li>
-        <li><span class="steps__n">3</span><p><strong>Te abrimos nosotros.</strong> Los dueños te reciben y te atienden como en casa.</p></li>
+
+    <div class="hero__media" id="heroMedia">
+      <img class="hero__facade" id="facade"
+        src="assets/fachada-900.webp"
+        srcset="assets/fachada-900.webp 900w, assets/fachada-1600.webp 1600w"
+        sizes="(min-width: 900px) 60vw, 100vw"
+        width="1600" height="1170" fetchpriority="high"
+        alt="Fachada de Horneando Ando en Barranco: mural de cocina pintado sobre la pared blanca y un portón de madera roja">
+      <div class="hero__dim" id="heroDim" aria-hidden="true"></div>
+      <div class="win" id="win" aria-hidden="true">
+        <div class="win__inner" id="winInner">
+          <img src="assets/chef-600.webp" srcset="assets/chef-600.webp 600w, assets/chef-1000.webp 1000w" sizes="(min-width: 900px) 60vw, 100vw"
+               width="1000" height="1778" alt="" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · La casa -->
+  <section class="casa" id="casa" aria-labelledby="casa-title">
+    <h2 class="casa__statement" id="casa-title">
+      <span class="line"><span>Aquí no se entra de paso.</span></span>
+      <span class="line"><span>Se reserva, se toca el timbre</span></span>
+      <span class="line"><span>y te abren la puerta.</span></span>
+    </h2>
+    <figure class="casa__chef">
+      <img src="assets/sopa-640.webp" srcset="assets/sopa-640.webp 640w, assets/sopa-1200.webp 1200w" sizes="(min-width: 900px) 30vw, 90vw"
+           width="1200" height="900" loading="lazy" decoding="async" alt="Un plato hondo de pescado servido en la mesa de madera, con la luz baja del comedor">
+    </figure>
+    <p class="casa__text">Horneando Ando funciona en una casa de la Av. San Martín. No hay puerta abierta a la calle: hay un timbre. Los que ya fueron hablan de los dueños, del pulpo al olivo y de querer volver.</p>
+  </section>
+
+  <!-- 3 · Platos -->
+  <section class="platos" id="platos" aria-labelledby="platos-title">
+    <div class="platos__head">
+      <h2 class="h2" id="platos-title">Lo que sale de esta cocina</h2>
+      <p class="platos__intro">Sabores limeños de siempre, con la mano de la casa.</p>
+    </div>
+    <div class="platos__viewport" id="platosViewport">
+      <ul class="platos__track" id="platosTrack" tabindex="0" aria-label="Fotos de platos, desliza para ver más">
+        <li class="plato plato--sq">
+          <img src="assets/pulpo-al-olivo-640.webp" srcset="assets/pulpo-al-olivo-640.webp 640w, assets/pulpo-al-olivo-1200.webp 768w" sizes="(min-width: 1100px) 34vw, 82vw" width="768" height="768" loading="lazy" decoding="async" alt="Pulpo al olivo en láminas con salsa de aceituna y crema, servido con galletas">
+          <p class="plato__name">Pulpo al olivo</p>
+        </li>
+        <li class="plato plato--land">
+          <img src="assets/sopa-640.webp" srcset="assets/sopa-640.webp 640w, assets/sopa-1200.webp 1200w" sizes="(min-width: 1100px) 44vw, 82vw" width="1200" height="900" loading="lazy" decoding="async" alt="Plato hondo con pescado, cebolla morada y choclo sobre la mesa de madera">
+        </li>
+        <li class="plato plato--port">
+          <img src="assets/frituras-640.webp" srcset="assets/frituras-640.webp 640w, assets/frituras-1200.webp 1080w" sizes="(min-width: 1100px) 26vw, 70vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Bocaditos fritos con camote y culantro en un bowl negro">
+        </li>
+        <li class="plato plato--land">
+          <img src="assets/causa-640.webp" srcset="assets/causa-640.webp 640w, assets/causa-1200.webp 1200w" sizes="(min-width: 1100px) 44vw, 82vw" width="1200" height="676" loading="lazy" decoding="async" alt="Plato principal con salsa criolla sobre una cama de verduras picadas">
+        </li>
+        <li class="plato plato--land">
+          <img src="assets/pescado-640.webp" srcset="assets/pescado-640.webp 640w, assets/pescado-1200.webp 1200w" sizes="(min-width: 1100px) 44vw, 82vw" width="1200" height="878" loading="lazy" decoding="async" alt="Pescado frito con salsa criolla y ají en plato de cerámica">
+        </li>
+        <li class="plato plato--port">
+          <img src="assets/tiradito-640.webp" srcset="assets/tiradito-640.webp 640w, assets/tiradito-1200.webp 1200w" sizes="(min-width: 1100px) 30vw, 70vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Láminas de pescado con salsa de ají amarillo">
+        </li>
+        <li class="plato plato--land">
+          <img src="assets/postre-640.webp" srcset="assets/postre-640.webp 640w, assets/postre-1200.webp 1200w" sizes="(min-width: 1100px) 44vw, 82vw" width="1200" height="878" loading="lazy" decoding="async" alt="Postre en capas coronado con aguaymanto y salsa de frutos rojos">
+        </li>
+      </ul>
+    </div>
+    <div class="platos__foot">
+      <p class="note">Fotos de comensales publicadas en Google Maps.</p>
+      <div class="platos__controls">
+        <button class="round" type="button" id="prevPlato" aria-label="Ver foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round" type="button" id="nextPlato" aria-label="Ver foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Cómo se reserva -->
+  <section class="pasos" id="pasos" aria-labelledby="pasos-title">
+    <div class="pasos__media">
+      <img src="assets/fachada-900.webp" srcset="assets/fachada-900.webp 900w, assets/fachada-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw"
+           width="1600" height="1170" loading="lazy" decoding="async" alt="El portón rojo de Horneando Ando bajo el mural del pulpo">
+    </div>
+    <div class="pasos__body">
+      <h2 class="h2" id="pasos-title">Así se reserva</h2>
+      <ol class="pasos__list">
+        <li><span class="pasos__n" aria-hidden="true">1</span><div><h3>Escribes por WhatsApp</h3><p>Dices qué día vienes y cuántos son. Te confirman la mesa.</p></div></li>
+        <li><span class="pasos__n" aria-hidden="true">2</span><div><h3>Buscas el portón rojo</h3><p>Av. San Martín 110A, Barranco. Es la casa del mural con la sartén y el pulpo.</p></div></li>
+        <li><span class="pasos__n" aria-hidden="true">3</span><div><h3>Tocas el timbre</h3><p>Te abren los dueños y te atienden como en su casa.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="dishes" aria-labelledby="dishes-title">
-    <div class="dishes__head">
-      <h2 id="dishes-title" class="h2">Lo que sale de esta cocina</h2>
-      <p class="muted">Sabores limeños de siempre, con el toque de la casa. El que más se repite en las reseñas: el pulpo al olivo.</p>
+  <!-- 5 · Reseñas -->
+  <section class="voces" id="resenas" aria-labelledby="voces-title">
+    <h2 class="voces__score" id="voces-title"><span class="voces__num">5,0</span><span class="voces__of">de 5 en Google, con 357 reseñas</span></h2>
+    <div class="voces__list">
+      <blockquote class="quote"><p>“Un restaurante a puerta cerrada, pero con el corazón abierto.”</p><footer>Sebastián, en Google</footer></blockquote>
+      <blockquote class="quote"><p>“Cocina peruana de verdadero nivel.”</p><footer>Thilo, en Google</footer></blockquote>
+      <blockquote class="quote"><p>“Vendré cada vez que viaje a Lima.”</p><footer>Ana, en Google</footer></blockquote>
     </div>
-    <div class="dishes__grid">
-      <figure class="dish dish--feature reveal-img">
-        <img src="assets/pulpo-al-olivo.webp" alt="Pulpo al olivo de Horneando Ando" width="768" height="768" loading="lazy">
-        <figcaption>Pulpo al olivo</figcaption>
-      </figure>
-      <figure class="dish dish--tall reveal-img"><img src="assets/plato-tiradito.webp" alt="Plato de la casa" width="900" height="1200" loading="lazy"></figure>
-      <figure class="dish dish--wide reveal-img"><img src="assets/plato-causa.webp" alt="Plato de la casa" width="1200" height="676" loading="lazy"></figure>
-      <figure class="dish reveal-img"><img src="assets/plato-pescado.webp" alt="Plato de la casa" width="1200" height="900" loading="lazy"></figure>
-      <figure class="dish reveal-img"><img src="assets/postre.webp" alt="Postre de la casa" width="1200" height="900" loading="lazy"></figure>
-      <figure class="dish dish--wide reveal-img"><img src="assets/plato-tallarin.webp" alt="Plato de la casa" width="1200" height="514" loading="lazy"></figure>
-    </div>
-    <p class="credit">Fotos tomadas por comensales y publicadas en Google Maps.</p>
+    <a class="link-arrow js-reviews" href="#reserva">Leer todas las reseñas en Google</a>
   </section>
 
-  <section class="voices" aria-labelledby="voices-title">
-    <h2 id="voices-title" class="h2 h2--light">357 reseñas en Google.<br>Promedio: 5 de 5.</h2>
-    <div class="voices__list">
-      <blockquote class="quote">
-        <p>“Un restaurante a puerta cerrada, pero con el corazón abierto.”</p>
-        <footer>Sebastián, en Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>“Cocina peruana de verdadero nivel.”</p>
-        <footer>Thilo, en Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>“Vendré cada vez que viaje a Lima.”</p>
-        <footer>Ana, en Google</footer>
-      </blockquote>
-    </div>
-  </section>
-
-  <section class="reserve" id="reserva" aria-labelledby="reserve-title">
-    <div class="reserve__copy">
-      <h2 id="reserve-title" class="h2">Reserva tu mesa</h2>
-      <p class="muted">Llena esto y se abre WhatsApp con tu mensaje listo. Te respondemos para confirmar.</p>
-      <dl class="facts">
-        <div><dt>Dirección</dt><dd>Av. San Martín 110A, Barranco<br><a href="https://www.google.com/maps/place/Horneando+Ando/@-12.1473671,-77.0222281,17z" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
-        <div><dt>Horario</dt><dd>Consúltanos por WhatsApp</dd></div>
-        <div><dt>Teléfono</dt><dd><a href="tel:+51987925922">987 925 922</a></dd></div>
+  <!-- 6 · Reserva -->
+  <section class="reserva" id="reserva" aria-labelledby="reserva-title">
+    <div class="reserva__info">
+      <h2 class="h2" id="reserva-title">Reserva tu mesa</h2>
+      <p>Llena esto y se abre WhatsApp con tu mensaje listo. Te responden para confirmar.</p>
+      <dl class="datos">
+        <div><dt>Dirección</dt><dd>Av. San Martín 110A, Barranco</dd></div>
+        <div><dt>Horario</dt><dd>Pregunta por WhatsApp</dd></div>
+        <div><dt>Teléfono</dt><dd><a class="js-tel" href="tel:+51987925922">987 925 922</a></dd></div>
       </dl>
+      <a class="btn btn--ghost js-maps" href="#reserva">Cómo llegar en Google Maps</a>
     </div>
-    <form class="booking" id="booking" novalidate>
+    <form class="form" id="form" novalidate>
       <div class="field">
-        <label for="f-date">Día</label>
-        <input id="f-date" name="date" type="date" required>
-        <p class="field__error" id="e-date" role="alert"></p>
+        <label for="f-dia">Día</label>
+        <input id="f-dia" name="dia" type="date" required>
+        <p class="field__err" id="err-dia"></p>
       </div>
       <div class="field">
-        <label for="f-people">Personas</label>
-        <select id="f-people" name="people">
+        <label for="f-personas">Personas</label>
+        <select id="f-personas" name="personas">
           <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9 o más">9 o más</option>
         </select>
       </div>
       <div class="field field--full">
-        <label for="f-name">Tu nombre</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
-        <p class="field__error" id="e-name" role="alert"></p>
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+        <p class="field__err" id="err-nombre"></p>
       </div>
-      <button class="btn btn--door" type="submit">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Enviar por WhatsApp
-      </button>
+      <button class="btn btn--mostaza btn--block" type="submit">Enviar por WhatsApp</button>
     </form>
   </section>
 </main>
 
-<footer class="foot">
-  <p class="foot__name">Horneando Ando</p>
-  <p>Av. San Martín 110A, Barranco, Lima</p>
-  <p class="foot__demo">Página de muestra hecha por CPP, estudio web de Lima.</p>
+<footer class="pie">
+  <p class="pie__name">Horneando Ando</p>
+  <div class="pie__cols">
+    <p>Av. San Martín 110A<br>Barranco, Lima</p>
+    <p><a class="js-tel" href="tel:+51987925922">987 925 922</a><br><a class="js-wa" href="#reserva" data-msg="Hola, Horneando Ando.">Escribir por WhatsApp</a></p>
+  </div>
+  <p class="pie__demo">Página de muestra hecha por CPP, estudio web de Lima.</p>
 </footer>
-
-<a class="wa-float" id="waFloat" href="#reserva" aria-label="Reservar por WhatsApp">
-  <span>Reservar</span>
-</a>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.2 5.8L10 14.5 4.8 17.4 6 11.6 1.6 7.6l5.9-.6z"/></symbol></defs>
-</svg>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
