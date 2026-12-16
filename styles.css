@@ -274,6 +274,8 @@ a.tile:active{transform:scale(.98)}
 
 /* ---------- tablet ---------- */
 @media (min-width:640px){
+  .hero__title{font-size:clamp(3rem,8.4vw,5.4rem)}
+  .hero__title .mark{white-space:nowrap}
   .cards{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:1fr 1fr}
   .tile--wa,.tile--map{grid-column:1/-1}
