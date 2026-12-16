@@ -4,165 +4,147 @@ const WHATSAPP = "51987925922";                       // sin + ni espacios
 const DIRECCION = "Horneando Ando, Av. San Martín 110A, Barranco, Lima";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(DIRECCION);
 
-/* Dónde está el portón dentro de fachada-1600.webp (1600x1170), en fracciones de la foto */
-const PORTON = { x0: 0.347, y0: 0.53, x1: 0.703, y1: 0.985 };
-
 const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- íconos ---------- */
+if (window.lucide) lucide.createIcons({ attrs: { "aria-hidden": "true" } });
 
 /* ---------- enlaces reales ---------- */
-document.querySelectorAll(".js-wa").forEach((a) => {
-  a.href = waLink(a.dataset.msg || "Hola, Horneando Ando.");
-  a.target = "_blank"; a.rel = "noopener";
-});
-document.querySelectorAll(".js-maps, .js-reviews").forEach((a) => {
-  a.href = MAPS_URL; a.target = "_blank"; a.rel = "noopener";
-});
-document.querySelectorAll(".js-tel").forEach((a) => { a.href = "tel:+" + WHATSAPP; });
+$$(".js-wa").forEach((a) => { a.href = waLink(a.dataset.msg || "Hola, Horneando Ando."); a.target = "_blank"; a.rel = "noopener"; });
+$$(".js-maps").forEach((a) => { a.href = MAPS_URL; a.target = "_blank"; a.rel = "noopener"; });
+$$(".js-tel").forEach((a) => { a.href = "tel:+" + WHATSAPP; });
 
-/* ---------- carrusel de platos ---------- */
-const track = document.getElementById("platosTrack");
-const prev = document.getElementById("prevPlato");
-const next = document.getElementById("nextPlato");
-function stepSize() {
-  const first = track.querySelector(".plato");
-  return first ? first.getBoundingClientRect().width + 14 : track.clientWidth * 0.8;
+/* ---------- menú móvil ---------- */
+const toggle = $("#navToggle");
+const menu = $("#navMenu");
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  if (open) {
+    menu.hidden = false; menu.classList.add("is-closed");
+    requestAnimationFrame(() => menu.classList.remove("is-closed"));
+  } else {
+    menu.classList.add("is-closed");
+    setTimeout(() => { if (toggle.getAttribute("aria-expanded") === "false") menu.hidden = true; }, reduce ? 0 : 200);
+  }
 }
-function syncArrows() {
-  const max = track.scrollWidth - track.clientWidth - 2;
-  prev.disabled = track.scrollLeft <= 2;
-  next.disabled = track.scrollLeft >= max;
-}
-prev.addEventListener("click", () => track.scrollBy({ left: -stepSize(), behavior: reduce ? "auto" : "smooth" }));
-next.addEventListener("click", () => track.scrollBy({ left: stepSize(), behavior: reduce ? "auto" : "smooth" }));
-track.addEventListener("scroll", syncArrows, { passive: true });
-track.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
-});
-syncArrows();
+toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); } });
 
-/* ---------- formulario de reserva ---------- */
-const form = document.getElementById("form");
-const dia = document.getElementById("f-dia");
-const nombre = document.getElementById("f-nombre");
-const personas = document.getElementById("f-personas");
-const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
-dia.min = hoy.toISOString().slice(0, 10);
+/* ---------- filtros del catálogo ---------- */
+const filters = $$(".filter");
+const glow = $("#filterGlow");
+const cardsEl = $("#cards");
+const cards = $$(".card", cardsEl);
+const status = $("#cardsStatus");
 
-function setError(input, errId, text) {
-  const err = document.getElementById(errId);
-  err.textContent = text;
-  if (text) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", errId); }
-  else { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
+function moveGlow(btn) {
+  if (!glow) return;
+  glow.style.width = btn.offsetWidth + "px";
+  glow.style.transform = `translateX(${btn.offsetLeft}px)`;
 }
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const sinDia = !dia.value, sinNombre = !nombre.value.trim();
-  setError(dia, "err-dia", sinDia ? "Elige el día que quieres venir." : "");
-  setError(nombre, "err-nombre", sinNombre ? "Escribe tu nombre para la reserva." : "");
-  if (sinDia) return dia.focus();
-  if (sinNombre) return nombre.focus();
-  const fecha = new Date(dia.value + "T12:00:00").toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
-  const n = personas.value === "1" ? "1 persona" : `${personas.value} personas`;
-  const msg = `Hola, Horneando Ando. Quisiera reservar para ${n} el ${fecha}. Mi nombre es ${nombre.value.trim()}. ¿Tienen mesa?`;
-  window.open(waLink(msg), "_blank", "noopener");
+function applyFilter(btn) {
+  const cat = btn.dataset.filter;
+  filters.forEach((b) => { const on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+  moveGlow(btn);
+  const show = cards.filter((c) => cat === "todos" || c.dataset.cat === cat);
+  cards.forEach((c) => { c.hidden = !show.includes(c); });
+  cardsEl.classList.toggle("is-filtered", cat !== "todos");
+  const n = show.length;
+  status.textContent = `Mostrando ${n} ${n === 1 ? "plato" : "platos"}. Fotos de comensales publicadas en Google Maps.`;
+  if (!reduce && window.gsap) gsap.fromTo(show, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.04, clearProps: "opacity,transform" });
+}
+filters.forEach((b) => b.addEventListener("click", () => applyFilter(b)));
+function initGlow() { const a = $(".filter.is-active"); if (a) { glow.style.transition = "none"; moveGlow(a); glow.offsetWidth; glow.style.transition = ""; } }
+document.fonts ? document.fonts.ready.then(initGlow) : initGlow();
+window.addEventListener("resize", initGlow);
+
+/* ---------- reserva rápida ---------- */
+const chipsEl = $("#dayChips");
+const peopleEl = $("#people");
+const minus = $("#minus"), plus = $("#plus");
+const preview = $("#quickPreview");
+let people = 2;
+let picked = null; // Date
+
+const fmt = (d) => d.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
+const today = new Date(); today.setHours(12, 0, 0, 0);
+const addDays = (n) => { const d = new Date(today); d.setDate(d.getDate() + n); return d; };
+function nextWeekday(target) { // 5 viernes, 6 sábado
+  const d = new Date(today); const diff = (target - d.getDay() + 7) % 7 || 7; d.setDate(d.getDate() + diff); return d;
+}
+const options = [
+  { label: "Hoy", date: addDays(0) },
+  { label: "Mañana", date: addDays(1) },
+  { label: "Este viernes", date: nextWeekday(5) },
+  { label: "Este sábado", date: nextWeekday(6) }
+].filter((o, i, arr) => arr.findIndex((x) => x.date.toDateString() === o.date.toDateString()) === i);
+
+options.forEach((o) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = o.label;
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => { selectChip(b); picked = o.date; dateInput.value = ""; updatePreview(); });
+  chipsEl.appendChild(b);
 });
-[dia, nombre].forEach((el) => el.addEventListener("input", () => {
-  if (el.getAttribute("aria-invalid")) setError(el, el === dia ? "err-dia" : "err-nombre", "");
-}));
+const dateWrap = document.createElement("label");
+dateWrap.className = "chip chip--date";
+dateWrap.innerHTML = '<span>Otro día</span><input type="date" aria-label="Elegir otro día">';
+chipsEl.appendChild(dateWrap);
+const dateInput = $("input", dateWrap);
+const iso = (d) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+dateInput.min = iso(today);
+dateInput.addEventListener("change", () => {
+  if (!dateInput.value) return;
+  selectChip(null); dateWrap.classList.add("is-on");
+  picked = new Date(dateInput.value + "T12:00:00"); updatePreview();
+});
+function selectChip(btn) {
+  $$(".chip", chipsEl).forEach((c) => { if (c.tagName === "BUTTON") c.setAttribute("aria-pressed", String(c === btn)); });
+  dateWrap.classList.remove("is-on");
+}
+function setPeople(n) {
+  people = Math.max(1, Math.min(12, n));
+  peopleEl.textContent = people;
+  minus.disabled = people <= 1; plus.disabled = people >= 12;
+  updatePreview();
+}
+minus.addEventListener("click", () => setPeople(people - 1));
+plus.addEventListener("click", () => setPeople(people + 1));
+function message() {
+  const quien = people === 1 ? "1 persona" : `${people} personas`;
+  return picked
+    ? `Hola, Horneando Ando. Quisiera reservar para ${quien} el ${fmt(picked)}. ¿Tienen mesa?`
+    : `Hola, Horneando Ando. Quisiera reservar para ${quien}. ¿Qué días tienen mesa?`;
+}
+function updatePreview() { preview.textContent = `Se enviará: “${message()}”`; }
+$("#quick").addEventListener("submit", (e) => { e.preventDefault(); window.open(waLink(message()), "_blank", "noopener"); });
+setPeople(2);
 
 /* ---------- movimiento ---------- */
-const nav = document.getElementById("nav");
-const hero = document.getElementById("inicio");
-
-function navOnScroll() { nav.classList.toggle("is-solid", window.scrollY > hero.offsetHeight * 0.9); }
-
-if (reduce || !window.gsap || !window.ScrollTrigger) {
-  window.addEventListener("scroll", navOnScroll, { passive: true });
-  navOnScroll();
-} else {
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* scroll suave solo con mouse: en táctil se deja el scroll nativo */
+if (!reduce && window.gsap) {
   if (window.Lenis && window.matchMedia("(pointer: fine)").matches) {
-    const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 });
-    lenis.on("scroll", ScrollTrigger.update);
+    const lenis = new Lenis({ lerp: 0.14 });
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
       const id = a.getAttribute("href");
-      if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); lenis.scrollTo(id, { offset: id === "#inicio" ? 0 : -8 }); }
+      if (a.classList.contains("js-wa") || id.length < 2 || !$(id)) return;
+      e.preventDefault(); lenis.scrollTo(id, { offset: id === "#inicio" ? 0 : -96 });
     }));
   }
 
-  ScrollTrigger.create({ start: 0, end: "max", onUpdate: navOnScroll });
-
-  const media = document.getElementById("heroMedia");
-  const facade = document.getElementById("facade");
-  const win = document.getElementById("win");
-  const winInner = document.getElementById("winInner");
-
-  /* rectángulo del portón en pantalla, según cómo recorta object-fit: cover */
-  function portonRect() {
-    const W = media.clientWidth, H = media.clientHeight;
-    const iw = 1600, ih = 1170;
-    const s = Math.max(W / iw, H / ih);
-    const dw = iw * s, dh = ih * s;
-    const pos = getComputedStyle(facade).objectPosition.split(" ").map(parseFloat);
-    const ox = (W - dw) * (pos[0] / 100), oy = (H - dh) * (pos[1] / 100);
-    return {
-      x: ox + PORTON.x0 * dw, y: oy + PORTON.y0 * dh,
-      w: (PORTON.x1 - PORTON.x0) * dw, h: (PORTON.y1 - PORTON.y0) * dh, W, H
-    };
-  }
-
-  let r = null;
-  const R = () => (r || (r = portonRect()));
-  const sx = () => R().w / R().W, sy = () => R().h / R().H, k = () => Math.max(sx(), sy());
-  const cx = () => R().x + R().w / 2, cy = () => R().y + R().h / 2;
-  const zoom = () => Math.min(R().W / R().w, R().H / R().h) * 1.05;
-  ScrollTrigger.addEventListener("refreshInit", () => { r = null; });
-
-  function buildHero() {
-    gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger: hero, start: "top top", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
-    })
-      .addLabel("entrar", 0)
-      .to("#heroCopy", { autoAlpha: 0, y: -24, duration: 0.25 }, "entrar")
-      .fromTo(facade, { scale: 1, x: 0, y: 0 },
-        { scale: zoom, x: () => R().W / 2 - cx(), y: () => R().H / 2 - cy(), transformOrigin: () => `${cx()}px ${cy()}px`, duration: 1, ease: "power1.in" }, "entrar")
-      .to("#heroDim", { opacity: 0.55, duration: 0.6 }, "entrar+=0.2")
-      /* el hueco del portón crece hasta llenar la pantalla; la foto de adentro contra-escala para no deformarse */
-      .fromTo(win, { x: () => R().x, y: () => R().y, scaleX: sx, scaleY: sy },
-        { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 1, ease: "power2.inOut" }, "entrar")
-      .fromTo(win, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, "entrar")
-      .fromTo(winInner, { scaleX: () => k() / sx(), scaleY: () => k() / sy() },
-        { scaleX: 1, scaleY: 1, duration: 1, ease: "power2.inOut" }, "entrar")
-      .addLabel("dentro", 0.7)
-      .to("#heroInside", { autoAlpha: 1, duration: 0.3 }, "dentro")
-      .fromTo("#heroInside > *", { y: 24 }, { y: 0, stagger: 0.08, duration: 0.3 }, "dentro");
-  }
-
-  /* entrada al cargar: solo opacidad y un desplazamiento corto, sin tapar el título */
-  gsap.timeline({ defaults: { ease: "power3.out", duration: 0.9 } })
-    .from(facade, { scale: 1.06, duration: 1.6, ease: "power2.out", clearProps: "scale" }, 0)
-    .from(".hero__title, .hero__lead, .hero__actions", { autoAlpha: 0, y: 18, stagger: 0.08, clearProps: "opacity,visibility,transform" }, 0.15)
-    .add(buildHero);
-
-  /* frase de la casa: cada línea sube desde su propia máscara */
-  gsap.from(".casa__statement .line > span", {
-    yPercent: 105, duration: 1, ease: "power3.out", stagger: 0.1,
-    scrollTrigger: { trigger: ".casa__statement", start: "top 80%", once: true }
-  });
-  gsap.utils.toArray(".casa__chef, .casa__text, .pasos__media, .pasos__list li, .quote, .voces__score, .reserva__info, .form").forEach((el) => {
-    gsap.from(el, {
-      autoAlpha: 0, y: 28, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true }
-    });
-  });
-
-  let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); });
+  /* entrada del hero: todo visible si esto no corre (solo gsap.from al cargar) */
+  gsap.timeline({ defaults: { ease: "power3.out" } })
+    .addLabel("texto", 0)
+    .from(".hero__copy > *", { y: 22, opacity: 0, duration: 0.7, stagger: 0.07, clearProps: "all" }, "texto")
+    .addLabel("arte", 0.15)
+    .from(".plate--hero", { scale: 0.92, rotation: -12, opacity: 0, duration: 0.9, clearProps: "all" }, "arte")
+    .from(".polaroid", { y: 30, rotation: -14, opacity: 0, duration: 0.8, clearProps: "transform,opacity" }, "arte+=0.1")
+    .from(".sticker", { scale: 0.85, opacity: 0, duration: 0.45, stagger: 0.1, ease: "back.out(1.6)", clearProps: "scale,opacity" }, "arte+=0.45")
+    .from(".hand--bell, .doodle", { opacity: 0, duration: 0.4, stagger: 0.08, clearProps: "opacity" }, "arte+=0.7");
 }
